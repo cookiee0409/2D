@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>잿불 파수꾼</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="stage"></div>
+
+      <!-- 이름표는 캔버스가 아니라 DOM 이다. 320x180 안에 한글을 그리려면
+           한글 픽셀 폰트가 필요한데, 5x7 비트맵으로 한글은 사실상 불가능하다.
+           캔버스에는 게임 월드만 그린다. -->
+      <div id="nameplates"></div>
+
+      <div id="hud" hidden>
+        <div class="hud-corner hud-left">
+          <span id="hud-nickname">-</span>
+          <span class="hud-sep">·</span>
+          <span id="hud-carrying">장작 0/5</span>
+          <span class="hud-sep">·</span>
+          <span id="hud-score">기여 0</span>
+          <span class="hud-sep">·</span>
+          <span id="hud-role">수호자</span>
+        </div>
+        <div class="hud-corner hud-right">
+          <span id="hud-players">1명</span>
+          <span class="hud-sep">·</span>
+          <span id="hud-materials">광석 0</span>
+        </div>
+
+        <div id="hud-phase"><span id="hud-phase-text">낮</span></div>
+
+        <div id="hud-fuel">
+          <span class="gauge-label">화톳불</span>
+          <div class="gauge">
+            <div id="hud-hp-fill" class="gauge-fill is-hp"></div>
+          </div>
+          <div class="gauge">
+            <div id="hud-fuel-fill" class="gauge-fill"></div>
+          </div>
+          <div id="hud-ember">잿불 <span id="hud-ember-value">0</span>/100 · <kbd>Q</kbd> 스킬</div>
+        </div>
+
+        <!-- 조건이 맞을 때만 나타난다. 표시용일 뿐 판정은 서버가 한다. -->
+        <div id="hud-hint" hidden><kbd>E</kbd> <span id="hud-hint-text"></span></div>
+
+        <div id="hud-camp" hidden>
+          <span>방어 건설</span>
+          <button type="button" data-build="barricade">바리케이드<br /><small>장작 2</small></button>
+          <button type="button" data-build="trap">가시 덫<br /><small>장작 1 · 광석 1</small></button>
+          <button type="button" data-build="beacon">보조 화로<br /><small>장작 3</small></button>
+        </div>
+
+        <div id="upgrade" hidden>
+          <div class="panel upgrade-panel">
+            <h2>불씨의 축복</h2>
+            <p>팀의 다음 방향을 선택하세요.</p>
+            <div id="upgrade-choices"></div>
+          </div>
+        </div>
+
+        <div class="hud-bottom">
+          <kbd>WASD</kbd> 이동 · <kbd>Shift</kbd> 달리기 · <kbd>E</kbd> 줍기/넣기 ·
+          <kbd>Space</kbd> 공격 · <kbd>Q</kbd> 역할 스킬 · <kbd>F1</kbd> 충돌 표시
+        </div>
+      </div>
+
+      <div id="result" hidden>
+        <div class="panel">
+          <h2 id="result-title">화톳불이 꺼졌다</h2>
+          <p id="result-nights" class="tagline"></p>
+          <ol id="result-scores"></ol>
+          <p id="result-countdown" class="status"></p>
+        </div>
+      </div>
+
+      <div id="start">
+        <div class="panel">
+          <h1>잿불 파수꾼</h1>
+          <p class="tagline">낮에는 장작을 모으고, 밤에는 화톳불을 지킨다.</p>
+          <label for="nickname">닉네임</label>
+          <input
+            id="nickname"
+            type="text"
+            maxlength="12"
+            autocomplete="off"
+            placeholder="2~12자"
+          />
+          <button id="play" type="button">시작</button>
+          <p id="status" class="status">서버 연결 준비됨</p>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "name": "@ember/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --tsconfig ../../tsconfig.base.json src/index.ts --port 2567",
+    "dev:fast": "tsx watch --tsconfig ../../tsconfig.base.json src/index.ts --port 2567 --phase-scale 0.1",
+    "start": "tsx --tsconfig ../../tsconfig.base.json src/index.ts",
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@colyseus/core": "^0.17.32",
+    "@colyseus/schema": "^4.0.8",
+    "@colyseus/ws-transport": "^0.17.9",
+    "@ember/shared": "workspace:*",
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.2.0"
+  }
+}
