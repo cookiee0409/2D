@@ -1,0 +1,16 @@
+{
+  "name": "emberwatch",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@11.8.0",
+  "scripts": {
+    "dev": "pnpm -r --parallel --stream --filter @ember/client --filter @ember/server dev",
+    "dev:fast": "pnpm -r --parallel --stream --filter @ember/client --filter @ember/server dev:fast",
+    "build": "pnpm -r --if-present build",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm --filter @ember/server test"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.0"
+  }
+}

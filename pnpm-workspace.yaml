@@ -1,0 +1,9 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+allowBuilds:
+  # Vite / tsx 가 쓰는 번들러. 빌드 스크립트가 플랫폼 바이너리를 연결한다.
+  esbuild: true
+  # Colyseus 의 msgpackr 가속용 네이티브 애드온. 없으면 순수 JS 로 돌아가므로
+  # 빌드 실패가 설치를 막지 않도록 끈다.
+  msgpackr-extract: false

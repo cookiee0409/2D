@@ -1,0 +1,437 @@
+:root {
+  --ink: #e8e3d8;
+  --dim: #8b8578;
+  --panel: #14161d;
+  --ember: #ffb24a;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #07080c;
+  color: var(--ink);
+  font-family: "Pretendard", "Malgun Gothic", system-ui, sans-serif;
+}
+
+#app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+#stage {
+  position: absolute;
+  inset: 0;
+}
+
+/* 캔버스는 정수배로 확대되지만, 배율이 정수가 아닌 DPI(1.5x 등)에서는 브라우저가
+   마지막 한 번을 더 확대한다. 그때도 뭉개지지 않게 여기서 못을 박는다. */
+.game-canvas {
+  display: block;
+  image-rendering: pixelated;
+}
+
+#nameplates {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.nameplate {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgb(7 8 12 / 62%);
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+  transform: translate(-50%, -100%);
+  will-change: transform;
+}
+
+.nameplate.is-local {
+  color: var(--ember);
+}
+
+#hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  font-size: 13px;
+}
+
+#hud[hidden] {
+  display: none;
+}
+
+.hud-corner {
+  position: absolute;
+  top: 12px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: rgb(7 8 12 / 55%);
+}
+
+.hud-left {
+  left: 12px;
+  color: var(--ember);
+}
+
+.hud-right {
+  right: 12px;
+  color: var(--dim);
+}
+
+.hud-sep {
+  margin: 0 6px;
+  color: #555c6b;
+}
+
+#hud-carrying,
+#hud-score,
+#hud-role {
+  color: var(--ink);
+}
+
+.hud-bottom {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 12px;
+  border-radius: 4px;
+  background: rgb(7 8 12 / 55%);
+  color: var(--dim);
+}
+
+#hud-fuel {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: rgb(7 8 12 / 55%);
+}
+
+.gauge-label {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--dim);
+  font-size: 11px;
+}
+
+.gauge {
+  width: 160px;
+  height: 8px;
+  margin-top: 3px;
+  overflow: hidden;
+  border: 1px solid #3a3f4c;
+  border-radius: 2px;
+  background: #0d0f15;
+}
+
+.gauge-fill.is-hp {
+  background: linear-gradient(90deg, #6a8f4a, #a9d16a);
+}
+
+.gauge-fill.is-hp.is-low {
+  background: #b03a2a;
+}
+
+#hud-phase {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 14px;
+  border-radius: 4px;
+  background: rgb(7 8 12 / 62%);
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+
+#hud-phase.is-dusk {
+  color: #ffb24a;
+}
+
+#hud-phase.is-night {
+  color: #ff8080;
+}
+
+#hud-phase.is-blessing {
+  color: #d7a8ff;
+}
+
+#result {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(7 8 12 / 88%);
+}
+
+#result[hidden] {
+  display: none;
+}
+
+#result h2 {
+  margin: 0 0 6px;
+  color: #ff8080;
+  font-size: 22px;
+}
+
+#result ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+#result li {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  border-bottom: 1px solid #262b36;
+  font-size: 13px;
+}
+
+#result li:last-child {
+  border-bottom: none;
+}
+
+.gauge-fill {
+  height: 100%;
+  width: 50%;
+  background: linear-gradient(90deg, #b8481a, var(--ember));
+  transition: width 120ms linear;
+}
+
+/* 연료가 바닥나면 눈에 띄어야 한다. Phase 4 에서 이게 곧 위험 신호가 된다. */
+.gauge-fill.is-low {
+  background: #8a3020;
+}
+
+#hud-hint {
+  position: absolute;
+  bottom: 52px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 12px;
+  border-radius: 4px;
+  background: rgb(7 8 12 / 78%);
+  color: var(--ink);
+}
+
+#hud-hint[hidden] {
+  display: none;
+}
+
+#hud-ember {
+  margin-top: 6px;
+  color: #ffcf76;
+  font-size: 11px;
+}
+
+#hud-camp {
+  position: absolute;
+  right: 12px;
+  bottom: 48px;
+  display: flex;
+  gap: 5px;
+  align-items: stretch;
+  padding: 7px;
+  border: 1px solid #4b3c25;
+  border-radius: 5px;
+  background: rgb(15 13 10 / 88%);
+  pointer-events: auto;
+}
+
+#hud-camp[hidden] {
+  display: none;
+}
+
+#hud-camp > span {
+  align-self: center;
+  margin-right: 3px;
+  color: #ffcf76;
+  font-size: 11px;
+}
+
+#hud-camp button,
+.upgrade-choice {
+  border: 1px solid #5d4930;
+  border-radius: 4px;
+  background: #252018;
+  color: var(--ink);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+#hud-camp button {
+  min-width: 74px;
+  padding: 4px 6px;
+}
+
+#hud-camp button:hover,
+.upgrade-choice:hover:not(:disabled) {
+  border-color: var(--ember);
+  color: #ffcf76;
+}
+
+#hud-camp small {
+  color: var(--dim);
+  font-size: 10px;
+}
+
+#upgrade {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(7 8 12 / 65%);
+  pointer-events: auto;
+}
+
+#upgrade[hidden] {
+  display: none;
+}
+
+.upgrade-panel {
+  width: min(440px, 90vw);
+}
+
+.upgrade-panel h2 {
+  margin: 0 0 4px;
+  color: #d7a8ff;
+  font-size: 21px;
+}
+
+.upgrade-panel p {
+  margin: 0 0 14px;
+  color: var(--dim);
+  font-size: 12px;
+}
+
+#upgrade-choices {
+  display: grid;
+  gap: 7px;
+}
+
+.upgrade-choice {
+  width: 100%;
+  padding: 10px;
+  text-align: left;
+}
+
+.upgrade-choice:disabled {
+  color: var(--dim);
+  cursor: default;
+}
+
+kbd {
+  padding: 0 4px;
+  border: 1px solid #3a3f4c;
+  border-radius: 3px;
+  background: #1c2029;
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+}
+
+#start {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(7 8 12 / 92%);
+}
+
+#start[hidden] {
+  display: none;
+}
+
+.panel {
+  width: min(360px, 90vw);
+  padding: 28px;
+  border: 1px solid #262b36;
+  border-radius: 10px;
+  background: var(--panel);
+  text-align: center;
+}
+
+.panel h1 {
+  margin: 0 0 6px;
+  color: var(--ember);
+  font-size: 28px;
+  letter-spacing: 0.04em;
+}
+
+.tagline {
+  margin: 0 0 22px;
+  color: var(--dim);
+  font-size: 13px;
+}
+
+.panel label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--dim);
+  font-size: 12px;
+  text-align: left;
+}
+
+.panel input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #2f3542;
+  border-radius: 6px;
+  background: #0d0f15;
+  color: var(--ink);
+  font: inherit;
+}
+
+.panel input:focus {
+  border-color: var(--ember);
+  outline: none;
+}
+
+.panel button {
+  width: 100%;
+  margin-top: 12px;
+  padding: 11px;
+  border: none;
+  border-radius: 6px;
+  background: var(--ember);
+  color: #1a1206;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.panel button:disabled {
+  background: #4a4335;
+  color: #8b8578;
+  cursor: progress;
+}
+
+.status {
+  margin: 14px 0 0;
+  min-height: 1.2em;
+  color: var(--dim);
+  font-size: 12px;
+}
+
+.status.is-error {
+  color: #ff8080;
+}
